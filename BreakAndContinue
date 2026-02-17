@@ -1,0 +1,242 @@
+public class BreakContinueNestedExamples {
+
+    public static void runAll() {
+        ex01_breakInner_onJ();
+        ex02_breakInner_onI();
+        ex03_breakOuter_onI();
+        ex04_breakBoth_usingFlag();
+        ex05_continueInner_onJ();
+        ex06_continueInner_onI();
+        ex07_continueOuter_onI();
+        ex08_mix_continue_break();
+        ex09_orderMatters_case1();
+        ex10_orderMatters_case2();
+        ex11_finalBoss();
+    }
+
+    // 1) break in INNER loop based on j
+    public static void ex01_breakInner_onJ() {
+        for (Integer i = 1; i <= 3; i++) {
+            for (Integer j = 1; j <= 3; j++) {
+                if (j == 2) break;
+                System.debug('i=' + i + ' j=' + j);
+            }
+        }
+        System.debug('Done');
+    }
+    /*
+    Output:
+    i=1 j=1
+    i=2 j=1
+    i=3 j=1
+    Done
+    */
+
+    // 2) break in INNER loop based on i
+    public static void ex02_breakInner_onI() {
+        for (Integer i = 1; i <= 3; i++) {
+            for (Integer j = 1; j <= 3; j++) {
+                if (i == 2) break;
+                System.debug('i=' + i + ' j=' + j);
+            }
+        }
+        System.debug('Done');
+    }
+    /*
+    Output:
+    i=1 j=1
+    i=1 j=2
+    i=1 j=3
+    i=3 j=1
+    i=3 j=2
+    i=3 j=3
+    Done
+    */
+
+    // 3) break in OUTER loop
+    public static void ex03_breakOuter_onI() {
+        for (Integer i = 1; i <= 3; i++) {
+            if (i == 2) break;
+            for (Integer j = 1; j <= 3; j++) {
+                System.debug('i=' + i + ' j=' + j);
+            }
+        }
+        System.debug('Done');
+    }
+    /*
+    Output:
+    i=1 j=1
+    i=1 j=2
+    i=1 j=3
+    Done
+    */
+
+    // 4) break BOTH loops using flag
+    public static void ex04_breakBoth_usingFlag() {
+        Boolean stopAll = false;
+
+        for (Integer i = 1; i <= 3; i++) {
+            for (Integer j = 1; j <= 3; j++) {
+                if (i == 2 && j == 2) {
+                    stopAll = true;
+                    break;
+                }
+                System.debug('i=' + i + ' j=' + j);
+            }
+            if (stopAll) break;
+        }
+        System.debug('Done');
+    }
+    /*
+    Output:
+    i=1 j=1
+    i=1 j=2
+    i=1 j=3
+    i=2 j=1
+    Done
+    */
+
+    // 5) continue in INNER loop based on j
+    public static void ex05_continueInner_onJ() {
+        for (Integer i = 1; i <= 3; i++) {
+            for (Integer j = 1; j <= 3; j++) {
+                if (j == 2) continue;
+                System.debug('i=' + i + ' j=' + j);
+            }
+        }
+        System.debug('Done');
+    }
+    /*
+    Output:
+    i=1 j=1
+    i=1 j=3
+    i=2 j=1
+    i=2 j=3
+    i=3 j=1
+    i=3 j=3
+    Done
+    */
+
+    // 6) continue in INNER loop based on i
+    public static void ex06_continueInner_onI() {
+        for (Integer i = 1; i <= 3; i++) {
+            for (Integer j = 1; j <= 3; j++) {
+                if (i == 2) continue;
+                System.debug('i=' + i + ' j=' + j);
+            }
+        }
+        System.debug('Done');
+    }
+    /*
+    Output:
+    i=1 j=1
+    i=1 j=2
+    i=1 j=3
+    i=3 j=1
+    i=3 j=2
+    i=3 j=3
+    Done
+    */
+
+    // 7) continue in OUTER loop
+    public static void ex07_continueOuter_onI() {
+        for (Integer i = 1; i <= 3; i++) {
+            if (i == 2) continue;
+            for (Integer j = 1; j <= 3; j++) {
+                System.debug('i=' + i + ' j=' + j);
+            }
+        }
+        System.debug('Done');
+    }
+    /*
+    Output:
+    i=1 j=1
+    i=1 j=2
+    i=1 j=3
+    i=3 j=1
+    i=3 j=2
+    i=3 j=3
+    Done
+    */
+
+    // 8) continue then break (inner mix)
+    public static void ex08_mix_continue_break() {
+        for (Integer i = 1; i <= 3; i++) {
+            for (Integer j = 1; j <= 3; j++) {
+                if (j == 2) continue;
+                if (j == 3) break;
+                System.debug('i=' + i + ' j=' + j);
+            }
+        }
+        System.debug('Done');
+    }
+    /*
+    Output:
+    i=1 j=1
+    i=2 j=1
+    i=3 j=1
+    Done
+    */
+
+    // 9) order matters case 1
+    public static void ex09_orderMatters_case1() {
+        for (Integer i = 1; i <= 3; i++) {
+            for (Integer j = 1; j <= 3; j++) {
+                if (j == 2) break;
+                if (i == 2) continue;
+                System.debug('i=' + i + ' j=' + j);
+            }
+        }
+        System.debug('Done');
+    }
+    /*
+    Output:
+    i=1 j=1
+    i=3 j=1
+    Done
+    */
+
+    // 10) order matters case 2
+    public static void ex10_orderMatters_case2() {
+        for (Integer i = 1; i <= 3; i++) {
+            for (Integer j = 1; j <= 3; j++) {
+                if (i == 2) break;
+                if (j == 2) continue;
+                System.debug('i=' + i + ' j=' + j);
+            }
+        }
+        System.debug('Done');
+    }
+    /*
+    Output:
+    i=1 j=1
+    i=1 j=3
+    i=3 j=1
+    i=3 j=3
+    Done
+    */
+
+    // 11) final boss
+    public static void ex11_finalBoss() {
+        for (Integer i = 1; i <= 3; i++) {
+
+            if (i == 3) break;
+
+            for (Integer j = 1; j <= 3; j++) {
+
+                if (j == 1) continue;
+
+                if (i == 2 && j == 2) break;
+
+                System.debug('i=' + i + ' j=' + j);
+            }
+        }
+        System.debug('Done');
+    }
+    /*
+    Output:
+    i=1 j=2
+    i=1 j=3
+    Done
+    */
+}
